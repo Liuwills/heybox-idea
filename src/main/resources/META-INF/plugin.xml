@@ -1,0 +1,24 @@
+<idea-plugin>
+    <id>com.heybox.idea</id>
+    <name>HeyBox Forum</name>
+    <vendor>heybox-idea</vendor>
+    <description><![CDATA[
+        <p>在 IntelliJ IDEA 中浏览小黑盒论坛：推荐、板块、搜索、收藏、消息与完整帖子（含评论、嵌套回复、收藏、阅读历史与扫码登录）。</p>
+        <p><b>图片显示策略：</b>默认在正文与图片预览中都不显示图片（不加载图片，正文图片位置显示占位条）；
+        点击正文图片位置可显示图片，再次点击可隐藏。可在
+        <i>Settings | Tools | HeyBox Forum</i> 中开启“在正文与预览中显示图片”，或直接在正文顶部工具栏快速切换。</p>
+        <p>本项目为非官方开源项目，仅供学习交流；小黑盒及相关数据的权利归其权利人所有。</p>
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.jcef</depends>
+    <idea-version since-build="263"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="HeyBox" anchor="right" icon="/icons/heybox.svg"
+                    factoryClass="com.heybox.idea.HeyBoxToolWindowFactory" canCloseContents="false"/>
+        <applicationConfigurable parentId="tools" id="com.heybox.idea.settings"
+                                 displayName="HeyBox Forum" instance="com.heybox.idea.settings.HeyBoxConfigurable"/>
+        <applicationService serviceImplementation="com.heybox.idea.settings.HeyBoxSettings"/>
+        <notificationGroup id="HeyBox" displayType="BALLOON" key="heybox.notification.group" bundle="messages.HeyBoxBundle"/>
+    </extensions>
+</idea-plugin>

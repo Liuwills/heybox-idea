@@ -1,0 +1,9 @@
+.git/
+.gradle/
+.intellijPlatform/
+.workbuddy/
+build/
+out/
+.idea/
+*.iml
+local.properties
